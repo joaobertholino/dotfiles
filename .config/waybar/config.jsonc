@@ -13,6 +13,7 @@
         "network",
         "pulseaudio",
         "custom/mic",
+        "custom/bluetooth",
     ],
     "hyprland/workspaces": {
         "format": "{name}",
@@ -69,6 +70,12 @@
         "return-type": "json",
         "interval": 1,
         "on-click": "/home/joaob/.config/waybar/toggle-microphone.sh",
+    },
+    "custom/bluetooth": {
+        "exec": "/home/joaob/.config/waybar/bluetooth-status.sh",
+        "return-type": "json",
+        "interval": 2,
+        "on-click": "/home/joaob/.config/waybar/toggle-bluetooth.sh",
     },
     "clock": {
         "interval": 1,

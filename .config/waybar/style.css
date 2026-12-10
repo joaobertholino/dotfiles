@@ -23,6 +23,7 @@ window#waybar {
 #network,
 #pulseaudio,
 #custom-mic,
+#custom-bluetooth,
 #clock {
   padding: 0 5px;
   margin: 0;
@@ -67,6 +68,10 @@ window#waybar {
 #custom-mic.green { color: #4ade80; }
 #custom-mic.gray { color: #a3a3a3; }
 #custom-mic.red { color: #f87171; }
+#custom-bluetooth.on { color: #b7a1e5; }
+#custom-bluetooth.off { color: #a3a3a3; }
+#custom-bluetooth.unavailable { color: #f87171; }
+#custom-bluetooth { font-family: "Symbols Nerd Font Mono"; }
 
 #custom-desktop-status { padding: 0 5px; color: #b7a1e5; }
 #custom-desktop-status.recording { color: #f87171; }
@@ -75,6 +80,6 @@ tooltip { background: #111015; border: 1px solid #403355; color: #f5f5f5; }
 
 #custom-memory { padding: 0 5px; border-left: 1px solid #262626; }
 
-#custom-memory, #custom-filesystem-secondary, #disk, #cpu, #network, #pulseaudio, #custom-mic, #custom-desktop-status { padding: 0 3px; }
+#custom-memory, #custom-filesystem-secondary, #disk, #cpu, #network, #pulseaudio, #custom-mic, #custom-bluetooth, #custom-desktop-status { padding: 0 3px; }
 
-#custom-memory, #custom-filesystem-secondary, #disk, #cpu, #network, #pulseaudio, #custom-mic, #custom-desktop-status { margin: 0; padding: 0 5px; }
+#custom-memory, #custom-filesystem-secondary, #disk, #cpu, #network, #pulseaudio, #custom-mic, #custom-bluetooth, #custom-desktop-status { margin: 0; padding: 0 5px; }
