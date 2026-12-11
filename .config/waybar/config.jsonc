@@ -11,7 +11,7 @@
         "custom/memory",
         "cpu",
         "network",
-        "pulseaudio",
+        "custom/audio-volume",
         "custom/mic",
         "custom/bluetooth",
     ],
@@ -51,19 +51,13 @@
         "tooltip": true,
         "tooltip-format": "{ifname}: {ipaddr}",
     },
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "<span font_desc=\"Font Awesome 7 Free Solid 10\"></span>",
-        "scroll-step": 5,
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "format-icons": {
-            "headphone": "<span font_desc=\"Font Awesome 7 Free Solid 10\"></span>",
-            "default": [
-                "<span font_desc=\"Font Awesome 7 Free Solid 10\"></span>",
-                "<span font_desc=\"Font Awesome 7 Free Solid 10\"></span>",
-                "<span font_desc=\"Font Awesome 7 Free Solid 10\"></span>",
-            ],
-        },
+    "custom/audio-volume": {
+        "exec": "/home/joaob/.config/waybar/audio-volume.py status",
+        "return-type": "json",
+        "interval": 1,
+        "on-click": "/home/joaob/.config/waybar/audio-volume.py mute",
+        "on-scroll-up": "/home/joaob/.config/waybar/audio-volume.py up",
+        "on-scroll-down": "/home/joaob/.config/waybar/audio-volume.py down",
     },
     "custom/mic": {
         "exec": "/home/joaob/.config/waybar/mic-activity.sh",
