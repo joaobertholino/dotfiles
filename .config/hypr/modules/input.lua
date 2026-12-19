@@ -7,7 +7,7 @@ hl.config({
         scroll_factor = 1.5,
         touchpad = { natural_scroll = false, tap_to_click = true },
         tablet = {
-            --left_handed = true,
+            left_handed = true,
             output = "HDMI-A-1",
             relative_input = false,
         },
@@ -20,5 +20,5 @@ hl.device({
     name = "wacom-one-by-wacom-s-pen",
     --left_handed = true,
     output = "HDMI-A-1",
-    transform = 1,
+    transform = 0,
 })

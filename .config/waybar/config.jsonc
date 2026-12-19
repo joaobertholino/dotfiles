@@ -3,8 +3,8 @@
     "position": "top",
     "output": ["!FALLBACK", "*"],
     "height": 20,
-    "spacing": 2,
-    "modules-left": ["hyprland/workspaces", "disk#root", "custom/filesystem-secondary"],
+    "spacing": 1,
+    "modules-left": ["hyprland/workspaces", "disk#root"],
     "modules-center": ["clock"],
     "modules-right": [
         "custom/desktop-status",

@@ -6,17 +6,18 @@ local function bind(key, dispatcher, opts)
     hl.bind(mod .. " + " .. key, dispatcher, opts)
 end
 
-bind("CTRL + L", hl.dsp.exec_cmd("systemctl --user start hyprlock.service"))
+bind("CTRL + L", hl.dsp.exec_cmd("hyprlock"))
 bind("ALT + E", hl.dsp.exec_cmd("emacs"))
 bind("RETURN", hl.dsp.exec_cmd(terminal))
 bind("ALT + C", hl.dsp.exec_cmd("qalculate-gtk"))
-bind("ALT + B", hl.dsp.exec_cmd("firefox-bin"))
+bind("ALT + B", hl.dsp.exec_cmd("firefox"))
 bind("ALT + X", hl.dsp.exec_cmd("xournalpp"))
 bind("SPACE", hl.dsp.exec_cmd(launcher))
 bind("ESCAPE", hl.dsp.exec_cmd("hyprctl reload"))
 bind("ALT + Q", hl.dsp.exit())
 bind("ALT + R", hl.dsp.exec_cmd("hyprctl reload"))
 bind("ALT + O", hl.dsp.exec_cmd("/home/joaob/.config/hypr/scripts/toggle-orientation.sh --toggle"))
+bind("CTRL + O", hl.dsp.exec_cmd("/home/joaob/.config/hypr/scripts/toggle-orientation.sh --toggle"))
 hl.bind("PRINT", hl.dsp.exec_cmd("/home/joaob/.config/hypr/scripts/screenshot.sh"))
 
 -- Símbolos matemáticos: SUPER + ALT + número; com SHIFT, operadores e cálculo.

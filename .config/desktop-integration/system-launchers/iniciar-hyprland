@@ -2,7 +2,6 @@
 set -eu
 export PATH="/home/joaob/.local/share/texlive/2026/bin/x86_64-linux:/home/joaob/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export XDG_DATA_DIRS="/home/joaob/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/home/joaob/.local/share:/usr/local/share:/usr/share"
-export FONTCONFIG_FILE="/etc/fonts/gentoo-desktop.conf"
 export XKB_CONFIG_ROOT="/usr/share/X11/xkb"
 export XCURSOR_PATH="/home/joaob/.icons:/usr/share/icons:/usr/share/pixmaps"
 export XDG_SESSION_TYPE=wayland

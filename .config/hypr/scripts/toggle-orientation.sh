@@ -23,11 +23,8 @@ case "${1:---toggle}" in
         ;;
 esac
 
-if [[ "$target" == "0" ]]; then
-    tablet_rotation=2
-else
-    tablet_rotation=1
-fi
+# Map the tablet with the same transform as the monitor.
+tablet_rotation="$target"
 
 python3 - "$target" "$tablet_rotation" <<'PYTHON'
 from pathlib import Path
@@ -35,7 +32,7 @@ import os,re,sys
 monitor_rotation=int(sys.argv[1])
 tablet_rotation=int(sys.argv[2])
 assert monitor_rotation in (0,1)
-assert tablet_rotation in (1,2)
+assert tablet_rotation in (0,1)
 base=Path.home()/'.config/hypr/modules'
 changes=[]
 for name,rotation in [('monitors.lua',monitor_rotation),('input.lua',tablet_rotation)]:

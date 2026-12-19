@@ -6,3 +6,4 @@
 @define-color theme_selected_bg_color #675080;
 @define-color theme_selected_fg_color #ffffff;
 selection { background-color: #675080; color: #ffffff; }
+@import 'colors.css';
