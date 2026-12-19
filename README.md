@@ -1,12 +1,8 @@
-# Dotfiles — Arch Linux
+# Dotfiles — Arch Linux + KDE Plasma
 
 Configurações pessoais para Arch Linux, com Hyprland/Wayland e KDE Plasma disponíveis na máquina. O repositório reúne a configuração do desktop, do terminal e de aplicativos, além da automação de atualização dos dotfiles.
 
-## Imagem do desktop
-
 ![Desktop](https://i.imgur.com/o229UuT.png)
-
-*Espaço reservado para a imagem do desktop.*
 
 ## Organização
 
