@@ -16,6 +16,11 @@
 # Não ignorar diretórios específicos dentro de .config e seus conteúdos
 !/.config/alacritty/
 !/.config/alacritty/**
+!/.config/fastfetch/
+!/.config/fastfetch/config.jsonc
+!/.config/fastfetch/config-tmux.jsonc
+!/.config/kitty/
+!/.config/kitty/kitty.conf
 !/.config/tmux/
 !/.config/tmux/**
 !/.config/htop/

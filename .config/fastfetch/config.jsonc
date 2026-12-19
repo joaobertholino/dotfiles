@@ -1,0 +1,15 @@
+{
+  "logo": {
+    "type": "none"
+  },
+  "modules": [
+    "os",
+    "kernel",
+    "uptime",
+    "cpu",
+    "gpu",
+    "display",
+    "memory",
+    "disk"
+  ]
+}

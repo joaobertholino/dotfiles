@@ -64,3 +64,5 @@ export INFOPATH="/home/joaob/.local/share/texlive/2026/texmf-dist/doc/info:${INF
 
 export EDITOR="/usr/local/bin/prelude-editor-terminal"
 export VISUAL="/usr/local/bin/prelude-editor"
+
+
