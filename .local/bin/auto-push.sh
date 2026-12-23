@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Envia o repositório de dotfiles, seus submódulos presentes e repositórios independentes.
+# Envia os dotfiles, seus submódulos e os repositórios do SSD WDC.
 set -euo pipefail
 export PATH="/usr/local/bin:/usr/bin:/bin:${PATH:-}"
 export GIT_TERMINAL_PROMPT=0
@@ -132,12 +132,11 @@ def sync(repo, module_name=None, parent=None, parent_branch=""):
         if dry:
             print(f"[simulação] {repo} -> {remote}/{branch}", flush=True)
             return True
-        if repo == root:
-            for candidate in independent:
-                path = candidate.relative_to(root).as_posix()
-                # O Git já ignora estes caminhos e reclama se forem passados como pathspec.
-                if git(repo, "check-ignore", "--quiet", "--", path, check=False).returncode != 0:
-                    excluded.append(path)
+        if repo == root and ssd.is_relative_to(root):
+            path = ssd.relative_to(root).as_posix()
+            # O SSD nunca deve ser incorporado ao repositório de dotfiles.
+            if git(repo, "check-ignore", "--quiet", "--", path, check=False).returncode != 0:
+                excluded.append(path)
         paths = ["."] + [":(top,exclude,literal)" + path for path in excluded]
         ref = "refs/heads/" + branch
         exists = git(repo, "ls-remote", "--exit-code", "--heads", remote, ref, check=False)
@@ -174,11 +173,24 @@ owners = push_owners(root, root_remote) if root_remote else []
 root_owner = owners[0] if owners else None
 root_children, _ = submodules(root)
 root_child_paths = {p for p, _ in root_children}
-independent = sorted(
-    (p.resolve() for p in root.iterdir()
-     if not p.is_symlink() and p.is_dir() and is_repo(p) and p.resolve() not in root_child_paths),
-    key=str,
-)
+ssd = Path(os.environ.get("WDC_SSD_MOUNT", str(Path.home() / "Personal-SSD"))).resolve()
+ssd_uuid = os.environ.get("WDC_SSD_UUID", "c3895269-8849-4534-b451-a034917f0b39")
+independent = []
+mount = subprocess.run(["findmnt", "-n", "-o", "UUID", "--mountpoint", str(ssd)],
+                       capture_output=True, text=True)
+if mount.returncode != 0 or mount.stdout.strip().lower() != ssd_uuid.lower():
+    print(f"[ignorado] SSD WDC não está montado em {ssd} com o UUID esperado.", flush=True)
+else:
+    device = ssd.stat().st_dev
+    for directory, dirs, _ in os.walk(ssd, followlinks=False):
+        current = Path(directory)
+        dirs[:] = [name for name in dirs if name != ".git" and not (current / name).is_symlink()
+                   and (current / name).stat().st_dev == device]
+        if is_repo(current):
+            if current not in root_child_paths:
+                independent.append(current)
+            dirs.clear()  # Submódulos são tratados por sync().
+    independent.sort(key=str)
 sync(root)
 for repo in independent:
     sync(repo)
