@@ -23,6 +23,11 @@ dry = bool(args)
 root = Path(os.environ.get("DOTFILES_ROOT", str(Path.home()))).resolve()
 visited = set()
 errors = []
+excluded_submodules = {
+    ".config/dunst",
+    ".config/prelude-personal",
+    ".config/zen-cal",
+}
 
 def git(repo, *args, check=True):
     result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
@@ -73,6 +78,10 @@ def submodules(repo):
                     links[path] = key[:-5]  # submodule.<nome>, sem .path
     present, excluded = [], []
     for path, name in links.items():
+        if path in excluded_submodules:
+            excluded.append(path)
+            print(f"[ignorado] push automático desativado para submódulo: {repo / path}", flush=True)
+            continue
         child = (repo / path).resolve()
         if not child.is_relative_to(repo) or child == repo:
             raise RuntimeError(f"{repo}: caminho de submódulo inválido: {path}")
