@@ -2,7 +2,7 @@
 
 Configurações pessoais para Arch Linux, com Hyprland/Wayland e KDE Plasma disponíveis na máquina. O repositório reúne a configuração do desktop, do terminal e de aplicativos, além da automação de atualização dos dotfiles.
 
-![Desktop](https://i.imgur.com/o229UuT.png)
+![Desktop](https://i.imgur.com/YbuCpqT.png)
 
 ## Organização
 
